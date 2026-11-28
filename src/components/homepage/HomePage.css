@@ -390,9 +390,29 @@ button {
   box-sizing: border-box;
 }
 
+/* Top Navbar */
+.navbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 12px 0;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 30;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
 /* Mobile menu button (shown on tablets & mobile) */
 .mobile-menu-btn {
   display: none;
+  flex-shrink: 0;
 }
 
 .main-icons,
@@ -405,15 +425,11 @@ button {
 
 /* Logo */
 .logo {
-  position: absolute;
-  top: 18px;
-  left: 20px;
   font-size: 32px;
   font-weight: 700;
   color: #192a56;
   white-space: nowrap;
   overflow: visible;
-  z-index: 25;
 }
 
 .logo .version {
@@ -428,16 +444,11 @@ button {
   top: -5px;
 }
 
-.sidebar.closed~.main .logo {
-  left: 20px;
-}
-
 /* Profile avatar */
 .profile-area {
-  position: absolute;
-  top: 18px;
-  right: 36px;
+  position: relative;
   z-index: 15;
+  flex-shrink: 0;
 }
 
 .avatar {
@@ -784,7 +795,7 @@ button {
 /* Page heading */
 .hello {
   color: #192a56;
-  margin-top: 100px;
+  margin-top: 56px;
   font-size: 40px;
   margin-bottom: 8px;
   text-align: center;
@@ -1200,15 +1211,12 @@ button {
   }
 
   .logo {
-    left: 260px; /* clear the 240px sidebar + gap */
     font-size: 28px;
-    white-space: nowrap;
-    overflow: visible;
   }
 
   .hello {
     font-size: 34px;
-    margin-top: 90px;
+    margin-top: 48px;
   }
 }
 
@@ -1218,30 +1226,22 @@ button {
     flex-direction: row;
   }
 
-  /* Mobile menu button appears */
+  /* Mobile menu button appears inside navbar */
   .mobile-menu-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    position: absolute;
-    top: 16px;
-    left: 16px;
     width: 44px;
     height: 44px;
     border: none;
     background: #e3ebff;
     border-radius: 10px;
     cursor: pointer;
-    z-index: 20;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   }
 
   .logo {
-    left: 72px;
-    margin-left: 50px;
     font-size: 26px;
-    white-space: nowrap;
-    overflow: visible;
   }
 
   /* Off-canvas sidebar for mobile & tablet */
@@ -1268,7 +1268,7 @@ button {
 
   .hello {
     font-size: 30px;
-    margin-top: 80px;
+    margin-top: 40px;
   }
 
   .sbutton {
@@ -1297,13 +1297,6 @@ button {
 
   .logo {
     font-size: 22px;
-    top: 16px;
-    left: 65px;
-  }
-
-  .profile-area {
-    right: 16px;
-    top: 16px;
   }
 
   .avatar {
@@ -1314,7 +1307,7 @@ button {
 
   .hello {
     font-size: 26px;
-    margin-top: 75px;
+    margin-top: 36px;
   }
 
   .search-box input,
@@ -1370,27 +1363,22 @@ button {
     padding: 14px 12px;
   }
 
+  .navbar-left {
+    gap: 8px;
+  }
+
   .mobile-menu-btn {
-    top: 14px;
-    left: 10px;
     width: 38px;
     height: 38px;
   }
 
   .logo {
     font-size: 20px;
-    top: 18px;
-    left: 56px;
   }
 
   .logo .version {
     font-size: 10px;
     padding: 2px 6px;
-  }
-
-  .profile-area {
-    right: 12px;
-    top: 14px;
   }
 
   .avatar {
@@ -1401,7 +1389,7 @@ button {
 
   .hello {
     font-size: 24px;
-    margin-top: 70px;
+    margin-top: 32px;
     margin-bottom: 6px;
   }
 
@@ -1474,27 +1462,18 @@ button {
 /* Small Mobile (320px - 374px) */
 @media (max-width: 374px) {
   .mobile-menu-btn {
-    top: 12px;
-    left: 8px;
     width: 34px;
     height: 34px;
   }
 
   .logo {
     font-size: 17px;
-    top: 16px;
-    left: 48px;
   }
 
   .logo .version {
     font-size: 9px;
     padding: 1px 4px;
     margin-left: 4px;
-  }
-
-  .profile-area {
-    right: 8px;
-    top: 12px;
   }
 
   .avatar {
@@ -1505,7 +1484,7 @@ button {
 
   .hello {
     font-size: 20px;
-    margin-top: 60px;
+    margin-top: 24px;
   }
 
   .search-box {

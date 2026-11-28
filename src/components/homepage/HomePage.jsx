@@ -724,42 +724,47 @@ export default function HomePage() {
 
       {/* Main area */}
       <main className="main">
-        {/* Mobile menu toggle button */}
-        <button className="mobile-menu-btn" onClick={toggleSidebar} aria-label="Toggle Menu" title="Menu">
-          <img className="main-icons" src={menu} alt="menu" />
-        </button>
+        {/* Top Navbar */}
+        <div className="navbar">
+          <div className="navbar-left">
+            {/* Mobile menu toggle button */}
+            <button className="mobile-menu-btn" onClick={toggleSidebar} aria-label="Toggle Menu" title="Menu">
+              <img className="main-icons" src={menu} alt="menu" />
+            </button>
 
-        {/* Logo */}
-        <div className="logo" title="Aattral" onClick={handleNewChat} style={{ cursor: "pointer" }}>
-          Aattral <span className="version">Version 0.1</span>
-        </div>
-
-        {/* Profile avatar top-right */}
-        <div className="profile-area">
-          <div
-            className="avatar"
-            title={isLoggedIn ? username : "Guest"}
-            onClick={() => setProfileMenuOpen(o => !o)}
-          >
-            {isLoggedIn ? (username[0] || "U").toUpperCase() : "G"}
+            {/* Logo */}
+            <div className="logo" title="Aattral" onClick={handleNewChat} style={{ cursor: "pointer" }}>
+              Aattral <span className="version">Version 0.1</span>
+            </div>
           </div>
-          {profileMenuOpen && (
-            <>
-              {/* Click-outside backdrop */}
-              <div
-                className="profile-menu-backdrop"
-                onClick={() => setProfileMenuOpen(false)}
-              />
-              <div className="profile-menu profile-menu-open">
-                <button onClick={() => { setProfileMenuOpen(false); onProfileClick("profile"); }}>
-                  <span className="profile-menu-icon">👤</span> Profile
-                </button>
-                <button onClick={() => { setProfileMenuOpen(false); onProfileClick("logout"); }} className="profile-logout-btn">
-                  <span className="profile-menu-icon">🚪</span> Logout
-                </button>
-              </div>
-            </>
-          )}
+
+          {/* Profile avatar top-right */}
+          <div className="profile-area">
+            <div
+              className="avatar"
+              title={isLoggedIn ? username : "Guest"}
+              onClick={() => setProfileMenuOpen(o => !o)}
+            >
+              {isLoggedIn ? (username[0] || "U").toUpperCase() : "G"}
+            </div>
+            {profileMenuOpen && (
+              <>
+                {/* Click-outside backdrop */}
+                <div
+                  className="profile-menu-backdrop"
+                  onClick={() => setProfileMenuOpen(false)}
+                />
+                <div className="profile-menu profile-menu-open">
+                  <button onClick={() => { setProfileMenuOpen(false); onProfileClick("profile"); }}>
+                    <span className="profile-menu-icon">👤</span> Profile
+                  </button>
+                  <button onClick={() => { setProfileMenuOpen(false); onProfileClick("logout"); }} className="profile-logout-btn">
+                    <span className="profile-menu-icon">🚪</span> Logout
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
         </div>
 
         {/* ========================================================
