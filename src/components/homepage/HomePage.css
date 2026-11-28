@@ -1313,7 +1313,7 @@ button {
   .search-box input,
   .search-input {
     font-size: 16px;
-    padding: 10px 35px 65px 10px;
+    padding: 10px 35px 45px 10px;
   }
 
   .sbutton {
@@ -1366,6 +1366,7 @@ button {
   .navbar-left {
     gap: 8px;
   }
+  
 
   .mobile-menu-btn {
     width: 38px;
@@ -1401,7 +1402,7 @@ button {
   .search-box input,
   .search-input {
     font-size: 14px;
-    padding: 6px 30px 58px 6px;
+    padding: 6px 30px 38px 6px;
   }
 
   .input-icons {
@@ -1495,7 +1496,7 @@ button {
   .search-box input,
   .search-input {
     font-size: 13px;
-    padding: 4px 25px 52px 4px;
+    padding: 4px 25px 32px 4px;
   }
 
   .input-icons {
