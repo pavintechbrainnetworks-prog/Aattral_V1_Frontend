@@ -1,7 +1,7 @@
  import React from 'react'
 import Signuppage from '../src/components/signuppage/Signuppage'
 import Signinpage from '../src/components/signinpage/Signinpage'
-import { BrowserRouter,Routes,Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Dashboard from '../src/components/role/dashboard/Dashboard'
 import Samplepage from '../src/components/role/foruser/Samplepage'
 import PasswordAssistance from '../src/components/password/PasswordAssistance'
@@ -21,6 +21,7 @@ function App() {
         <Route path="/password-assistance" element={<PasswordAssistance/>} />
         <Route path="/create-new-password" element={<CreateNewPassword/>} />
         <Route path="/home" element={<HomePage/>} />
+        <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
 
       </BrowserRouter>

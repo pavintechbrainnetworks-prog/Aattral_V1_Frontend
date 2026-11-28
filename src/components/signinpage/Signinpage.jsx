@@ -7,7 +7,7 @@ import apple from "../../assets/apple.png";
 import facebook from "../../assets/facebook.png";
 import "./Signinpage.css";
 import { Link } from "react-router-dom";
-import api from "../../services/api";
+import api, { getAuthToken } from "../../services/api";
 
 export const Signinpage = () => {
   const [expanded, setExpanded] = useState(false);
@@ -16,10 +16,14 @@ export const Signinpage = () => {
   const [slowLoading, setSlowLoading] = useState(false);
   const navigate = useNavigate();
 
-  // Pre-warm backend (Render free tier cold-start) as soon as user lands on Sign In
+  // Redirect to /home if already logged in, and pre-warm backend
   useEffect(() => {
+    if (getAuthToken()) {
+      navigate("/home", { replace: true });
+      return;
+    }
     api.get("/health").catch(() => {});
-  }, []);
+  }, [navigate]);
 
   const handleClick = () => {
     setExpanded(!expanded);
@@ -45,7 +49,7 @@ export const Signinpage = () => {
       const { token, user } = res.data.data;
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
-      navigate("/home");
+      navigate("/home", { replace: true });
     } catch (err) {
       console.error("Login error:", err);
       const isTimeout = err.code === "ECONNABORTED";
