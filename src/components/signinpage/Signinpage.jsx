@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import logo from '../../assets/attrallogo1.png'
@@ -13,7 +13,13 @@ export const Signinpage = () => {
   const [expanded, setExpanded] = useState(false);
   const [apiError, setApiError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [slowLoading, setSlowLoading] = useState(false);
   const navigate = useNavigate();
+
+  // Pre-warm backend (Render free tier cold-start) as soon as user lands on Sign In
+  useEffect(() => {
+    api.get("/health").catch(() => {});
+  }, []);
 
   const handleClick = () => {
     setExpanded(!expanded);
@@ -29,6 +35,8 @@ export const Signinpage = () => {
   const onSubmit = async (data) => {
     setApiError("");
     setLoading(true);
+    setSlowLoading(false);
+    const slowTimer = setTimeout(() => setSlowLoading(true), 3000);
     try {
       const res = await api.post("/auth/login", {
         email: data.email,
@@ -40,12 +48,16 @@ export const Signinpage = () => {
       navigate("/home");
     } catch (err) {
       console.error("Login error:", err);
-      const msg =
-        err.response?.data?.message ||
-        err.message ||
-        "Login failed. Please try again.";
+      const isTimeout = err.code === "ECONNABORTED";
+      const msg = isTimeout
+        ? "Server took too long to respond (waking up). Please click Sign in again."
+        : err.response?.data?.message ||
+          err.message ||
+          "Login failed. Please try again.";
       setApiError(Array.isArray(msg) ? msg.join(", ") : msg);
     } finally {
+      clearTimeout(slowTimer);
+      setSlowLoading(false);
       setLoading(false);
     }
   };
@@ -119,7 +131,11 @@ export const Signinpage = () => {
         </a>
 
         <button className="signin-button" type="submit" disabled={loading}>
-          {loading ? "Signing in…" : "Sign in"}
+          {loading
+            ? slowLoading
+              ? "Waking server & signing in…"
+              : "Signing in…"
+            : "Sign in"}
         </button>
         {apiError && (
           <p className="error-msg" role="alert">{apiError}</p>
