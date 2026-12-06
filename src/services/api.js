@@ -15,6 +15,7 @@ export const API_BASE_URL = rawBase.endsWith('/api') ? rawBase : `${rawBase}/api
 const api = axios.create({
   baseURL: API_BASE_URL,
   timeout: 30000,
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -66,11 +67,13 @@ export const setAuthUser = (user) => {
 export const logout = () => {
   localStorage.removeItem('token');
   localStorage.removeItem('user');
+  api.post('/auth/logout').catch(() => {});
 };
 
 export const authApi = {
   register: (payload) => api.post('/auth/register', payload),
   login: (payload) => api.post('/auth/login', payload),
+  exchangeOAuthCode: (code) => api.post('/auth/oauth/exchange', { code }),
   getProfile: () => api.get('/auth/me'),
   updateProfile: (payload) => api.patch('/auth/me', payload),
   sendOtp: (email) => api.post('/auth/send-otp', { email }),

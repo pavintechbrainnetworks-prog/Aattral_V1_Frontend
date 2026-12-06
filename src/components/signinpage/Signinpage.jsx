@@ -7,14 +7,21 @@ import apple from "../../assets/apple.png";
 import facebook from "../../assets/facebook.png";
 import "./Signinpage.css";
 import { Link } from "react-router-dom";
-import api, { getAuthToken } from "../../services/api";
+import api, { API_BASE_URL, getAuthToken } from "../../services/api";
 
 export const Signinpage = () => {
   const [expanded, setExpanded] = useState(false);
   const [apiError, setApiError] = useState("");
   const [loading, setLoading] = useState(false);
   const [slowLoading, setSlowLoading] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState(null);
   const navigate = useNavigate();
+
+  const handleOAuthLogin = (provider) => {
+    setApiError("");
+    setOauthLoading(provider);
+    window.location.href = `${API_BASE_URL}/auth/${provider}`;
+  };
 
   // Redirect to /home if already logged in, and pre-warm backend
   useEffect(() => {
@@ -146,20 +153,34 @@ export const Signinpage = () => {
         )}
 
         <p className="or-signup">or sign up with</p>
-        
+
         {/* Social Icons */}
         <div className="signin-social-icon">
-          <a href="https://accounts.google.com/" aria-label="Sign in with Google">
-            <img src={google} alt="" aria-hidden="true" />
+          <button
+            type="button"
+            className="social-icon-btn"
+            onClick={() => handleOAuthLogin("google")}
+            disabled={loading || !!oauthLoading}
+            aria-label="Continue with Google"
+            title="Continue with Google"
+          >
+            <img src={google} alt="Google" />
+          </button>
+
+          <a href="https://account.apple.com/" aria-label="Sign in with Apple" title="Apple">
+            <img src={apple} alt="Apple" />
           </a>
 
-          <a href="https://account.apple.com/" aria-label="Sign in with Apple">
-            <img src={apple} alt="" aria-hidden="true" />
-          </a>
-
-          <a href="https://www.facebook.com/" aria-label="Sign in with Facebook">
-            <img src={facebook} alt="" aria-hidden="true" />
-          </a>
+          <button
+            type="button"
+            className="social-icon-btn"
+            onClick={() => handleOAuthLogin("facebook")}
+            disabled={loading || !!oauthLoading}
+            aria-label="Continue with Facebook"
+            title="Continue with Facebook"
+          >
+            <img src={facebook} alt="Facebook" />
+          </button>
         </div>
 
         <span className="no-account">

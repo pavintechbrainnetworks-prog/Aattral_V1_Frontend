@@ -125,6 +125,22 @@
   cursor: pointer;
 }
 
+.social-icon-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.social-icon-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .already {
   font-size: 18px;
   color: #e3ebff;

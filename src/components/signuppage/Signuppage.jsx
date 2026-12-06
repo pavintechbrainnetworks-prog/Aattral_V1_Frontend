@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import api from "../../services/api";
+import api, { API_BASE_URL } from "../../services/api";
 import logo from "../../assets/attrallogo.png";
 import google from "../../assets/google.png";
 import apple from "../../assets/apple.png";
@@ -11,9 +11,16 @@ const Signuppage = () => {
   const navigate = useNavigate();
   const [expanded, setExpanded] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState(null);
   const [apiError, setApiError] = useState("");
   const handleClick = () => {
     setExpanded(!expanded);
+  };
+
+  const handleOAuthLogin = (provider) => {
+    setApiError("");
+    setOauthLoading(provider);
+    window.location.href = `${API_BASE_URL}/auth/${provider}`;
   };
 
   const [name, setName] = useState("");
@@ -209,15 +216,29 @@ const Signuppage = () => {
 
         {/* SOCIAL ICONS */}
         <div className="signup-social-icon">
-          <a href="https://accounts.google.com/">
+          <button
+            type="button"
+            className="social-icon-btn"
+            onClick={() => handleOAuthLogin("google")}
+            disabled={loading || !!oauthLoading}
+            aria-label="Continue with Google"
+            title="Continue with Google"
+          >
             <img src={google} alt="google-login" />
-          </a>
-          <a href="https://account.apple.com/sign-in">
+          </button>
+          <a href="https://account.apple.com/sign-in" aria-label="Apple">
             <img src={apple} alt="apple-logo" />
           </a>
-          <a href="https://www.facebook.com/">
+          <button
+            type="button"
+            className="social-icon-btn"
+            onClick={() => handleOAuthLogin("facebook")}
+            disabled={loading || !!oauthLoading}
+            aria-label="Continue with Facebook"
+            title="Continue with Facebook"
+          >
             <img src={facebook} alt="facebook-logo" />
-          </a>
+          </button>
         </div>
 
         <span className="already">

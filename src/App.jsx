@@ -7,6 +7,7 @@ import Samplepage from '../src/components/role/foruser/Samplepage'
 import PasswordAssistance from '../src/components/password/PasswordAssistance'
 import CreateNewPassword from '../src/components/password/CreateNewPassword'
 import HomePage from './components/homepage/HomePage'
+import OAuthCallback from './components/oauth/OAuthCallback'
 
 function App() {
   return ( 
@@ -20,6 +21,7 @@ function App() {
         <Route path="/sample" element={<Samplepage/>} />
         <Route path="/password-assistance" element={<PasswordAssistance/>} />
         <Route path="/create-new-password" element={<CreateNewPassword/>} />
+        <Route path="/oauth-callback" element={<OAuthCallback/>} />
         <Route path="/home" element={<HomePage/>} />
         <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
