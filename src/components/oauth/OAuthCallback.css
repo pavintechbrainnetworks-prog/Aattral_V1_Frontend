@@ -26,6 +26,9 @@
   width: 90px;
   height: auto;
   object-fit: contain;
+  background: #e3ebff;
+  padding: 8px 16px;
+  border-radius: 14px;
 }
 
 .oauth-callback-title {
