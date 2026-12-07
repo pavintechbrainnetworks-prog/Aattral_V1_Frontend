@@ -8,6 +8,9 @@ import PasswordAssistance from '../src/components/password/PasswordAssistance'
 import CreateNewPassword from '../src/components/password/CreateNewPassword'
 import HomePage from './components/homepage/HomePage'
 import OAuthCallback from './components/oauth/OAuthCallback'
+import PrivacyPolicy from './components/legal/PrivacyPolicy'
+import TermsOfService from './components/legal/TermsOfService'
+import DataDeletion from './components/legal/DataDeletion'
 
 function App() {
   return ( 
@@ -22,6 +25,9 @@ function App() {
         <Route path="/password-assistance" element={<PasswordAssistance/>} />
         <Route path="/create-new-password" element={<CreateNewPassword/>} />
         <Route path="/oauth-callback" element={<OAuthCallback/>} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy/>} />
+        <Route path="/terms" element={<TermsOfService/>} />
+        <Route path="/data-deletion" element={<DataDeletion/>} />
         <Route path="/home" element={<HomePage/>} />
         <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
